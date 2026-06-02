@@ -1,0 +1,218 @@
+    :root {
+        --cor-fundo: #f0f0f0;
+        /* Fundo cinza claro */
+        --cor-caixas: #ffffff;
+        /*Branco para os cartões */
+        --cor-texto-escuro: #111111;
+        /* Preto (cor do Vasco) */
+        --cor-texto-claro: #444444;
+        /* Cinza escuro */
+        --cor-destaque: #111111;
+        /* Preto destaque */
+        --cor-cabecalho: #0a0a0a;
+        /* Preto intenso */
+        --cor-borda: #d0d0d0;
+        /* Borda cinza claro */
+        --cor-foto-placeholder: #e0e0e0;
+        /* Cinza claro para fotos */
+       }
+
+
+        * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Nunito', sans-serif;
+        background-color: var(--cor-fundo);
+        color: var(--cor-texto-claro);
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    h1,
+    h2,
+    h3 {
+        color: var(--cor-texto-escuro);
+        font-weight: 800;
+    }
+
+    /* =========================================
+       NOVO LAYOUT PRINCIPAL (GRID)
+       ========================================= */
+    .container {
+        display: grid;
+        /* Agora a coluna menor vem primeiro (Menu Lateral na esquerda) */
+        grid-template-columns: 280px 1fr;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+
+    /* CABEÇALHO CENTRALIZADO (FLEXBOX COLUMN)*/
+
+    .cabecalho {
+        grid-column: 1 / -1;
+        background-color: var(--cor-cabecalho);
+        padding: 30px;
+        border-radius: 15px;
+
+        display: flex;
+        flex-direction: column;
+        /* Empilha logo e menu */
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        /* Espaço entre o logo e os links */
+
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .logotipo {
+        color: white;
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .logo-img {
+        height: 60px;
+        width: auto;
+    }
+
+    .menu {
+        display: flex;
+        gap: 30px;
+    }
+
+    .menu a {
+        color: #aaaaaa;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 18px;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+
+    }
+
+    .menu a:hover {
+        color: white;
+    }
+
+    .bloco-branco {
+        background-color: var(--cor-caixas);
+        padding: 30px;
+        border-radius: 15px;
+        border: 2px solid var(--cor-borda);
+        box-shadow: 2px solid var(--cor-borda);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* ======
+                BARRA LATERAL NA ESQUERDA
+            ====== */
+
+    .barra-lateral h3 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        text-align: center;
+        border-bottom: 2px solid var(--cor-borda);
+        padding-bottom: 10px;
+    }
+
+    .lista-categorias {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        list-style: none;
+    }
+
+    .lista-categorias li {
+        background-color: var(--cor-fundo);
+        border-radius: 8px;
+        border-left: 5px solid var(--cor-destaque);
+        /* Destaque na lateral do botão */
+        transition: all 0.2s;
+    }
+
+    .lista-categorias li:hover {
+        background-color: var(--cor-borda);
+        transform: translateX(5px);
+        /* Efeito de mover para a direita */
+    }
+
+    .lista-categorias li a {
+        display: block;
+        padding: 15px;
+        color: var(--cor-texto-escuro);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    /* ======
+    CONTEÚDO PRINCIPAL E CARTÕES COM IMAGEM
+    ====== */
+    .conteudo h2 {
+        margin-bottom: 25px;
+        font-size: 28px;
+    }
+
+    .conteudo h2:not(:first-child) {
+        margin-top: 40px;
+    }
+
+    .grid-jogadores {
+        display: grid;
+        /*Grid Respotivo Inteligente: Adapta as colunas ao espaço disponível */
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+    }
+
+    .cartao {
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--cor-borda);
+        background-color: var(--cor-caixas);
+        transition: transform 0.3s, box-shadow 0.3s;
+
+        /* O própio cartão agora é um flexbox em coluna */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .cartao:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .cartao h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: var(--cor-destaque);
+    }
+
+    .cartao p {
+        font-size: 14px;
+        color: var(--cor-texto-claro);
+    }
+
+    /* ======
+        RODAPÉ
+        ====== */
+    .rodape {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 30px;
+        color: var(--cor-caixas);
+        border-radius: 15px;
+        border: 2px solid var(--cor-borda);
+    }
